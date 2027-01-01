@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lNQPlyep0MN14j+aiEUVyNGFYYrR8d5ZSUzt1858CSc='; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1a24">
@@ -85,6 +86,39 @@ footer.wrap{border-top:1px solid var(--line);justify-content:center;gap:18px;pad
  #list{grid-template-columns:repeat(2,1fr);gap:8px}#list button{display:block;text-align:center;padding:12px 2px}#list strong{font-size:16px}.ico{width:64px;margin:0 auto 7px}.sHead .ico{margin:0}.sHead h2{font-size:22px}#detail{padding:23px}figure{margin:-23px}#list span span{font-size:12px}th,td{padding:10px;font-size:14px}td:first-child{min-width:6.8em}td:nth-child(2):last-child{min-width:11em}.calc{padding:14px}.calc div{display:grid;grid-template-columns:1fr 1fr;gap:10px}.calc input{width:60%;margin-left:6px}.sheet h2{font-size:23px}.title h1{font-size:31px}
 }
 
+
+[hidden]{display:none!important}
+#manage{color:#c5ded9;font-size:14px;border-bottom:1px solid #587f82;padding:4px}
+#returnEdit{position:fixed;bottom:18px;right:18px;z-index:20;background:#ffdfa1;color:#10212b;padding:12px 20px;border-radius:30px;box-shadow:0 5px 30px #0008}
+#studio{color:#d4e4e5;background:#0d202b;border:1px solid #4c6268;border-radius:14px;width:min(1160px,97vw);max-width:97vw;max-height:96dvh;padding:0;margin:auto;overflow:auto;font-size:15px;line-height:1.6}
+#studio::backdrop{background:#020b13df}
+body:has(#studio[open]){overflow:hidden}
+#studio *{box-sizing:border-box}
+#studio .shell{padding:0 22px}
+#studio .studioTop,#studio .actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid #344854}
+#studio .studioTop strong{font:600 21px serif;color:#ffdda1;margin-right:auto;letter-spacing:2px}
+#studio button,#studio select,#studio input,#studio textarea{font:inherit;letter-spacing:normal;color:inherit;padding:8px 12px;background:#142e3b;border:1px solid #39515c;border-radius:6px;line-height:1.5}
+#studio :is(button,select){cursor:pointer}
+#studio button:hover,#studio button[aria-pressed=true]{color:#ffdfa6;background:#25444c;border-color:#c0a878}
+#studio button:disabled{opacity:.5;cursor:wait}
+#studio .gold{background:#edce92;color:#112330;font-weight:700}
+#studio #push{margin-left:auto}
+#studio #login{max-width:540px;margin:4vh auto 1vh;line-height:1.9}
+#studio :is(h2,h3){font:600 23px/1.5 serif;color:#f6dbad;letter-spacing:1px;margin:6px 0 14px}
+#studio :is(a,small,b,#who){color:#94d9cb}
+#studio :is(select,input,textarea){width:100%;background:#091b25;color:#fff;resize:vertical;margin:5px 0}
+#studio label{display:block;color:#abcbc9;margin:10px 0}
+#studio :is(input,textarea)[aria-invalid=true]{border-color:#f4947b}
+#studio .library{display:grid;grid-template-columns:285px 1fr;gap:24px;padding:14px 0;height:clamp(300px,63dvh,760px)}
+#studio aside{display:flex;flex-direction:column;position:static;min-height:0}
+#studio :is(#matches,#formArea){overflow:auto;overscroll-behavior:contain;scrollbar-color:#426269 transparent;min-width:0;padding-right:8px;overflow-wrap:anywhere}
+#studio #matches button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;border-color:transparent}
+#studio #matches button[aria-pressed=true]{border-color:#907b55;background:#203942}
+#studio #notice{padding:12px 0;border-top:1px solid #344854;min-height:48px;color:#ffdc9d}
+#studio .change{padding:12px 0;border-bottom:1px solid #34505d;white-space:pre-wrap}
+#studio del{color:#edaa99}#studio ins{color:#9ee7ca;text-decoration:none}
+#studio p{margin:9px 0;color:#aec3ca}
+@media(max-width:740px){#studio .shell{padding:0 12px}#studio .library{display:block;height:auto}#studio #matches{max-height:130px;margin-bottom:12px}#studio #formArea{max-height:42dvh}#studio button{font-size:13px;padding:7px}#studio .actions{gap:4px}#studio #push{margin-left:0}#studio .studioTop strong{font-size:16px}#studio #who{display:none}#studio #notice{position:sticky;bottom:0;background:#0d202b}}
 </style>
 
 </head>
@@ -99,7 +133,25 @@ footer.wrap{border-top:1px solid var(--line);justify-content:center;gap:18px;pad
 </nav></div></header>
 <main id="page"></main>
 <noscript>請開啟 JavaScript 閱讀設定集。</noscript>
-<footer class="wrap"><span>PROJECT SOUL</span><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSItNTAgLTUwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzgwIj48Y2lyY2xlIHI9IjM0IiBzdHJva2Utd2lkdGg9IjIuNCIvPjxjaXJjbGUgcj0iMjkiLz48cGF0aCBkPSJNMC00OCA3LTE0IDMwLTMwIDE0LTcgNDggMCAxNCA3IDMwIDMwIDcgMTQgMCA0OC03IDE0LTMwIDMwLTE0IDctNDggMC0xNC03LTMwLTMwLTctMTRaIiBmaWxsPSIjMTY0MjU0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAwVi00NUw4LTkgNDUgMEgwVjQ1TC04IDktNDUgMFoiIGZpbGw9IiNmMWQzOWIiLz48Y2lyY2xlIHI9IjgiIGZpbGw9IiM0Y2RkZDEiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48L3N2Zz4K" width="27" height="27" alt="">設定集</footer>
+<footer class="wrap"><span>PROJECT SOUL</span><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSItNTAgLTUwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZThjMzgwIj48Y2lyY2xlIHI9IjM0IiBzdHJva2Utd2lkdGg9IjIuNCIvPjxjaXJjbGUgcj0iMjkiLz48cGF0aCBkPSJNMC00OCA3LTE0IDMwLTMwIDE0LTcgNDggMCAxNCA3IDMwIDMwIDcgMTQgMCA0OC03IDE0LTMwIDMwLTE0IDctNDggMC0xNC03LTMwLTMwLTctMTRaIiBmaWxsPSIjMTY0MjU0IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMCAwVi00NUw4LTkgNDUgMEgwVjQ1TC04IDktNDUgMFoiIGZpbGw9IiNmMWQzOWIiLz48Y2lyY2xlIHI9IjgiIGZpbGw9IiM0Y2RkZDEiIHN0cm9rZS13aWR0aD0iMyIvPjwvZz48L3N2Zz4K" width="27" height="27" alt="">設定集<button id="manage">管理設定</button></footer><button hidden id="returnEdit">草稿預覽　·　返回編輯</button>
+<dialog id="studio" aria-labelledby="studioTitle">
+<div class="shell">
+<div class="studioTop"><strong id="studioTitle">設定集管理</strong><span id="who"></span><button hidden id="logout">登出</button><button id="back">返回閱讀</button></div>
+<div id="login">
+<small>PROJECT SOUL　/　EDITOR</small><h2>管理員登入</h2>
+<p>僅限 GitHub 帳號 <b>MrWuMung</b>。其他訪客可以自由閱讀設定集。</p>
+<ol><li><a href="https://github.com/settings/personal-access-tokens/new?name=Soul-Guide&amp;contents=write&amp;expires_in=30" target="_blank" rel="noopener noreferrer">建立 GitHub 細粒度權杖 ↗</a></li>
+<li>選 Only select repositories，只勾選 <b>Project-Soul</b> 和 <b>Project-Soul-Guide</b>。</li><li>確認 Contents 為 Read and write，設定短效期限並產生權杖。請勿傳給其他人。</li></ol>
+<label>Fine-grained personal access token<input id="pat" type="password" placeholder="github_pat_…" autocomplete="off" spellcheck="false"></label>
+<button id="signin" class="gold">驗證 GitHub 身分</button>
+<p>權杖只用於本頁連線 GitHub API。登出或重新整理後需再次輸入。請在自己的裝置使用。</p>
+</div>
+<div id="desk" hidden>
+<div class="actions"><button id="draft">儲存草稿</button><button id="recover">讀取草稿</button><button id="preview">預覽</button><button id="historyBtn">版本紀錄</button><button id="review">變更清單</button><button id="push" class="gold">上傳到 GitHub</button></div>
+<div class="library"><aside><select id="area" aria-label="分類"></select><select id="section" aria-label="子分類"></select><input type="search" id="search" placeholder="搜尋名稱、數值或說明" aria-label="搜尋項目"><div id="matches"></div></aside><section id="formArea"></section></div>
+</div>
+<div role="status" id="notice"></div></div></dialog>
+
 <dialog id="pop"><button id="close" aria-label="關閉">×</button><div id="detail"></div></dialog>
 <script>
 const pictures={
@@ -6790,7 +6842,7 @@ let level=1,filter='全部',query='',classIndex=0,part=0,topic='角色',key='';
 const headline=(over,title,desc)=>'<div class="title"><small>'+over+'</small><h1>'+title+'</h1><p>'+desc+'</p></div>';
 const link=(href,title)=>'<a class="arrow" href="#'+href+'">'+title+' <span>⟶</span></a>';
 function storyView(){
- page.innerHTML=`<section class="hero"><div class="wrap"><div class="kicker">霧港紀事　 /　序章</div><h1>第十三響</h1><div class="subtitle">無名來信</div><p>「下一次鐘響，請從我們這邊開門。」</p><button class="gold" id="begin">閱讀序章　↓</button></div></section>
+ page.innerHTML=`<section class="hero"><div class="wrap"><div class="kicker">${cover[0]}</div><h1>${cover[1]}</h1><div class="subtitle">${cover[2]}</div><p>${cover[3]}</p><button class="gold" id="begin">閱讀序章　↓</button></div></section>
  <section class="wrap reader" id="read"><aside><small>PROLOGUE</small><h2>序章目錄</h2><div class="chapters">${story.map((x,i)=>`<button data-part="${i}"><b>${pad(i+1)}</b>${x[0]}</button>`).join('')}</div></aside><article id="chapter" aria-live="polite"></article></section>`;
  $('begin').onclick=()=>turn(0,true);turn(part,false)
 }
@@ -6801,7 +6853,7 @@ function turn(i,scroll){
  if(scroll)$('read').scrollIntoView()
 }
 function portrait(c,i){
- return pictures[c.nameEn+'-'+(i||c.people.length===1?'Female':'Male')+'.webp']
+ return pictures[c.art+'-'+(i||c.people.length===1?'Female':'Male')+'.webp']
 }
 function classesView(){
  page.innerHTML=`<div class="wrap">${headline('CLASSES','職業介紹','八種職業，十五位旅人。從他們的行會、武器與抉擇，讀懂各自上路的理由。')}<div class="cast">${book.classes.map((c,i)=>`<button data-c="${i}"><div><img alt="" src="${portrait(c,c.people.length-1)}"></div>${c.nameZh}</button>`).join('')}</div><section id="profile"></section></div>`;
@@ -6810,7 +6862,7 @@ function classesView(){
 function profile(i){
  classIndex=i;let c=book.classes[i];
  document.querySelectorAll('[data-c]').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('profile').innerHTML=`<div class="portraits">${c.people.map(([name,nick,trait],j)=>`<button data-person="${j}" aria-label="放大${name}"><img src="${portrait(c,j)}" alt="${name}"><strong>${name}</strong><span>${nick}</span></button>`).join('')}</div><article><small>${c.nameEn.toUpperCase()}　／　${c.role}</small><h2>${c.nameZh}</h2><blockquote>${c.quote}</blockquote><p>${c.desc}</p>${c.lore.slice(0,3).map(([k,v])=>'<h3>'+k+'</h3><p>'+v+'</p>').join('')}${link('skills','查看技能')}</article>`
+ $('profile').innerHTML=`<div class="portraits">${c.people.map(([name,nick,trait],j)=>`<button data-person="${j}" aria-label="放大${name}"><img src="${portrait(c,j)}" alt="${name}"><strong>${name}</strong><span>${nick}</span></button>`).join('')}</div><article><small>${c.nameEn.toUpperCase()}　／　${c.role}</small><h2>${c.nameZh}</h2><blockquote>${c.quote}</blockquote><p>${c.detailZh}</p><p>${c.desc}</p>${c.lore.map(([k,v])=>'<h3>'+k+'</h3><p>'+v+'</p>').join('')}${link('skills','查看技能')}</article>`
 }
 function skillArt(s){
  return '<span class="ico" style="'+(s.image?'background-image:url('+pictures[s.id+'.webp']+');background-size:cover':'background-position:'+s.n%8*100/7+'% '+Math.floor(s.n/8)*100/6+'%')+'"></span>'
@@ -6827,9 +6879,9 @@ function mana(s){
  let n=s.n;if(!s.mp||level===1)return s.mp;
  let k=['Magic','Buff'].includes(s.weap)?1:.6;
  let base=n===20?2.6:n===37?10:(n===36?28:n===38?20.8:n>=39?(8+6*[1,1,.6,3,.5,.5,.5,2][n-39])*1.2:(2+.06*s.rate)*k)/(1+.08*s.cd);
- return Math.ceil(base*(1+.02*(level-1))-1e-9)
+ if(s.mp!==s.defaultMp||!Number.isFinite(base))base=s.mp;return Math.ceil(base*(1+rule("ManaGrowth")/100*(level-1))-1e-9)
 }
-const resource=s=>s.group==='被動'?'被動效果':s.details?'時序預覽':mana(s)+' MP'+(s.n===20?'／0.25 秒':'')+'　·　'+s.cd+' 秒';
+const resource=s=>s.group==='被動'?'被動效果':s.details&&s.mp===null&&s.cd===null?'時序預覽':mana(s)+' MP'+(s.n===20?'／0.25 秒':'')+'　·　'+(s.cd??'待定')+' 秒';
 const empty='<div class="empty">沒有符合的項目。<button id="reset">清除篩選</button></div>';
 function listSkills(){
  $('lv').textContent='Lv. '+level;
@@ -6840,15 +6892,13 @@ function listSkills(){
 }
 const fmt=x=>+x.toFixed(3);
 function detail(s){
- let n=s.n,g=1+.05*(level-1),r=s.details?[...s.details]:[];
- if(s.spec){let v=s.spec.replace(/@(\d+)/g,(_,p)=>fmt(+p*g)+'%').split('|');for(let i=0;i<v.length;i+=2)r.push([v[i],v[i+1]])}
+ let n=s.n,g=1+rule("SkillGrowth")/100*(level-1),r=s.details?[...s.details]:[];
+ if(s.spec){let v=s.spec.replace(/@(\d+(?:\.\d+)?)/g,(_,p)=>fmt(+p*g)+'%').split('|');for(let i=0;i<v.length;i+=2)r.push([v[i],v[i+1]])}
  if(n===20)r.push(['引導 2 秒總消耗',mana(s)*8+' MP']);
  if(s.group==='召喚'){
- let i=n-36,h=[120,80,300][i]*(1+.1*(level-1));
- r.push(['生命上限',fmt(h)],['每擊基礎傷害',fmt([32,60,28][i]*g)],['移動速度',[5,4,2.5][i]],['閃避率',i===0?'15%':'0%'],['火／冰／雷抗性',['0／0／0%','40／0／0%','0／40／0%'][i]],['初始護盾',i===2?fmt(h*.3):0]);
- if(i===2)r.push(['每秒盾回',fmt(h*.06)])
+ let p=s.pet,h=p.hp*(1+p.growth/100*(level-1)),z=s.spec.split("|");r.push(["生命上限",fmt(h)],["每擊基礎傷害",Number.isFinite(+z[3])?fmt(+z[3]*parseFloat(z[1].slice(1))/100*g):z[3]],["移動速度",p.speed],["閃避率",p.dodge+"%"],["火／冰／雷抗性",p.resist],["初始護盾",fmt(h*p.shield/100)],["每秒盾回",fmt(h*p.regen/100)])
  }
- if(s.group==='增益')r.push(['持續時間','12 秒'],['效果取值','施放時']);
+ if(s.group==='增益')r.push(['持續時間',s.duration+' 秒'],['效果取值',s.sampling]);
  if(s.group!=='被動')r.unshift(['冷卻',s.cd===null?'待定':s.cd+' 秒'],['魔耗',s.mp===null?'待定':mana(s)+' MP'+(n===20?'／0.25 秒':'')]);
  show(`<div class="sHead">${skillArt(s)}<div><small>${s.weapon} ／ ${s.group}</small><h2>${s.name}</h2></div></div><div class="tags">${s.tags.join('　·　')}</div><p>${s.details?'':'Lv. 1　'}${s.desc}</p>${!s.details&&s.group!=='被動'?'<label class="level">技能等級 <input id="dlevel" type="range" min="1" max="20" value="'+level+'"><output id="dlv">Lv. '+level+'</output></label>':''}<dl>${r.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')}</dl><p class="note">${s.note||''}${n>=24&&n<=26?' 魔耗只計傷害部分。':''}${s.group==='增益'?'增益幅度沿用基礎值，等級只試算魔耗。':''}${s.details?'位移距離、無敵時間與穿牆規則待定。':''}</p>`);
  if($('dlevel'))$('dlevel').oninput=e=>{level=+e.target.value;$('level').value=level;listSkills();let old=$('dlevel');detail(s);$('dlevel').replaceWith(old);old.focus({preventScroll:true})}
@@ -6875,8 +6925,8 @@ function tables(){
  $('tables').insertAdjacentHTML('afterbegin',`<section class="calc"><h3>角色成長試算</h3><div>${['等級','力量','敏捷','智慧'].map((s,i)=>'<label>'+s+'<input type="number" step="1" min="'+(i?0:1)+'" '+(i?'':'max="100"')+' value="'+(i?0:1)+'"></label>').join('')}</div><p role="status" id="result"></p></section>`);
  let fields=[...document.querySelectorAll('.calc input')];function compute(){
  if(fields.some(x=>!x.value||!x.validity.valid||!Number.isSafeInteger(x.valueAsNumber))){$('result').textContent='請填入 1～100 級，屬性為非負整數。';return}
- let [l,a,b,c]=fields.map(x=>+x.value),m=l-1,n=l-80,x=l<80?100+50*m+10*m*m:l<90?66460+1630*n+1500*n*n:232760+50000*(l-90);
- $('result').textContent=`生命 ${100+5*m+a}　魔力 ${50+2*m}　護盾 ${c}　防禦 ${a}　爆傷 ${150+.5*b}%　閃避 ${Math.min(75,.25*b)}%　${l===100?'已滿級':'升級經驗 '+x.toLocaleString('zh-TW')}`
+ let [l,a,b,c]=fields.map(x=>+x.value),m=l-1,n=l-80,x=l<80?rule("X0")+rule("X1")*m+rule("X2")*m*m:l<90?rule("Y0")+rule("Y1")*n+rule("Y2")*n*n:rule("Z0")+rule("Z1")*(l-90); a+=stat("Strength");b+=stat("Dexterity");c+=stat("Intelligence");
+ $('result').textContent=`生命 ${fmt(stat("MaxLife")+rule("Life")*m+a*rule("StrengthLife"))}　魔力 ${fmt(stat("MaxMana")+rule("Mana")*m)}　護盾 ${fmt(stat("MaxShield")+c*rule("IntShield"))}　防禦 ${fmt(stat("Armor")+a*rule("StrengthArmor"))}　爆傷 ${fmt(stat("CritDamage")+rule("DexCrit")*b)}%　閃避 ${fmt(Math.min(75,stat("Dodge")+rule("DexDodge")*b))}%　${l===100?'已滿級':'升級經驗 '+x.toLocaleString('zh-TW')}`
  }fields.forEach(x=>x.oninput=compute);compute()
  }
 }
@@ -6899,8 +6949,302 @@ page.onclick=e=>{
  }
 };
 $('close').onclick=()=>pop.close();pop.onclick=e=>{if(e.target===pop)pop.close()};
-window.onhashchange=render;render();
 
+const cover=['霧港紀事　 /　序章','第十三響','無名來信','「下一次鐘響，請從我們這邊開門。」'];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defs=[],items=[],nums={},finish=[];
+function item(area,section,name,id){
+ const group={area,section,name,id,fields:[]};items.push(group);
+ return (key,label,obj,prop,type='text',val=obj[prop]??'',set=v=>obj[prop]=esc(v))=>{
+  let field={key:String(key).startsWith('/')?key.slice(1):id+'.'+key,label,type,val:String(val),set,group};
+  group.fields.push(field);defs.push(field)
+ }
+}
+function numeric(add,id,label,base,type='num'){
+ add('/'+id,label,nums,id,type,base,v=>nums[id]=+v)
+}
+let banner=item('故事','序章','封面','cover');
+cover.forEach((v,j)=>banner(j,['題眉','標題','副標題','引言'][j],cover,j));
+story.forEach((r,i)=>{
+ let add=item('故事','序章','第 '+(i+1)+' 幕 · '+r[0],'story.'+i);
+ r.forEach((v,j)=>add(j,['章名','標題'][j]||'段落 '+(j-1),r,j))
+});
+for(let c of book.classes){
+ c.art=c.nameEn;
+ let add=item('職業介紹','職業與人物',c.nameZh,c.id);
+ ['nameZh','nameEn','detailZh','detailEn','role','quote','desc'].forEach((p,i)=>add(p,['職業','英文名稱','簡介','英文簡介','定位','引言','職業介紹'][i],c,p));
+ c.lore.forEach((a,i)=>a.forEach((v,j)=>add('lore.'+i+'.'+j,a[0]+(j?' · 內文':' · 標題'),a,j)));
+ c.people.forEach((a,i)=>a.forEach((v,j)=>add('person.'+i+'.'+j,a[0]+' · '+['姓名','稱號','特徵'][j],a,j)))
+}
+for(let s of book.skills){
+ let add=item('技能',s.group,s.name,'skill.'+s.id);
+ s.defaultMp=s.mp;s.defaultCd=s.cd;s.defaultRate=s.rate;
+ for(let [p,label] of Object.entries({name:'名稱',en:'英文名稱',desc:'說明（數值請與下方效果一併調整）',weapon:'武器說明',note:'備註'}))add(p,label,s,p,p==='note'?'optional':'text');
+ add('tags','標籤（用、分開）',s,'tags','text',s.tags.join('、'),v=>s.tags=esc(v).split('、'));
+ if(s.group!=='被動')for(let [p,label] of [['mp','基礎魔耗'],['cd','冷卻（秒）']]){
+  add(p,label+(s.details?' · 空白為待定':''),s,p,(s.details?'?':'')+(p==='mp'?'int':'positive'),s[p]??'',v=>s[p]=v===''?null:+v)
+ }
+ if(s.spec){
+  const parts=s.spec.split('|');
+  parts.forEach((p,i)=>{
+   let ratio=p.startsWith('@')&&/^@[\d.]+$/.test(p);
+   add('effect.'+i,i%2?parts[i-1]+(ratio?'（% · 隨等級成長）':''):'效果 '+(1+i/2)+' · 名稱',parts,i,ratio?'num':'effect',ratio?p.slice(1):p,v=>parts[i]=(ratio?'@':'')+esc(v))
+  });
+  finish.push(()=>s.spec=parts.join('|'))
+ }
+ if(s.rate!=null)add('rate','魔耗試算用倍率（%）',s,'rate','num',s.rate,v=>s.rate=+v);
+ if(s.details)s.details.forEach((r,i)=>r.forEach((p,j)=>add('detail.'+i+'.'+j,j?r[0]:'項目 '+(i+1),r,j)));
+ if(s.group==='召喚'){
+  let i=s.n-36;s.pet={};
+  for(let [k,label,val] of [['hp','生命',[120,80,300][i]],['growth','每級生命提高 %',10],['speed','移速',[5,4,2.5][i]],['dodge','閃避 %',i===0?15:0],['shield','護盾占比 %',i===2?30:0],['regen','盾回占比 %',i===2?6:0]])add('pet.'+k,label,s.pet,k,'num',val,v=>s.pet[k]=+v);
+  add('pet.resist','火／冰／雷抗性',s.pet,'resist','text',['0／0／0%','40／0／0%','0／40／0%'][i])
+ }
+ if(s.group==='增益'){add('duration','持續時間（秒）',s,'duration','positive',12);add('sampling','效果取值',s,'sampling','text','施放時')}
+}
+sections.push({group:'格擋',title:'練習場格擋條',columns:['項目','參數'],rows:[['單次消耗','20%'],['破防解鎖','80%'],['恢復等待','3 秒'],['每秒恢復','10%']],note:'練習場原型使用，與各盾牌的承受率分開計算。'});
+const statMap=[
+'Strength','Dexterity','Intelligence','MaxLife MaxMana MaxShield','LifeRegen ManaRegen ShieldRegen','ShieldDelayReduction','Attack SpellAttack','Fire Ice Lightning','CritChance SpellCritChance','CritDamage SpellCritDamage','MeleeDamage MeleeCritChance MeleeCritDamage ProjectileDamage ProjectileCritChance ProjectileCritDamage','AttackSpeed CastSpeed Range','MoveSpeed','PhysicalLeech OmniLeech','Projectiles ProjectileSpeed ProjectileAngle','Pierce Bounce Reflection','CooldownReduction','Armor Penetration','Block','Dodge StaggerResist DamageReduction','FireResist IceResist LightningResist','ToPhysical ToLightning ToFire ToIce','AilmentChance AilmentEffect AilmentDuration','SlowEffect SlowResist','BleedChance BleedDamage BleedDuration BleedResist PoisonChance PoisonDamage PoisonDuration PoisonResist','KillLife KillMana KillShield','Experience DropRate'];
+const weaponIds='sword dagger wand greatsword katana bow crossbow staff spear scythe hammer'.split(' ');
+const rules={
+ '11.0.1':['Bottle1','Bottle2','Bottle3','Bottle4'],'11.1.1':['Capacity','BottleCost'],'11.2.1':['Charge0','Charge1','Charge2','Charge3'],'11.4.1':['BottleDuration'],'11.5.1':[null,null,'FreeChance'],
+ '21.0.1':['GuardCost'],'21.1.1':['GuardUnlock'],'21.2.1':['GuardDelay'],'21.3.1':['GuardRegen'],
+ '0.0.2':['StrengthLife','StrengthRegen','StrengthArmor'],
+ '0.1.2':['DexCrit','DexDodge'],'0.2.2':['IntShield','IntRegen','IntMana'],
+ '1.0.1':[null,null,'Life','Mana'],'1.1.1':[null,null,'X0','X1','X2'],
+ '1.2.1':[null,null,'Y0','Y1','Y2'],'1.3.1':[null,null,'Z0','Z1'],
+ '1.7.1':[null,null,'SkillGrowth','ManaGrowth'],'2.2.1':['Defense','Defense']
+};
+rules['1.1.1']=['X0','X1','X2'];rules['1.2.1']=['Y0','Y1','Y2'];rules['1.3.1']=['Z0','Z1'];
+for(let j=0;j<4;j++)for(let k=1;k<5;k++)rules['20.'+j+'.'+k]=['Monster'+j+'x'+k];
+sections.forEach((t,i)=>{
+ const row=(name,id)=>item('全數值',t.group+' · '+t.title,name,id);
+ let a=row('表格名稱與說明','table.'+i);a('title','表名',t,'title');a('note','附註',t,'note','optional');
+ t.columns.forEach((v,j)=>a('column.'+j,'欄名 '+(j+1),t.columns,j));
+ t.rows.forEach((r,j)=>{
+  let id=i===6?'weapon.'+weaponIds[j]:'table.'+i+'.row.'+j;
+  let add=row((j+1)+' · '+(i===16||i===17?r[1]:r[0]),id);
+  r.forEach((v,k)=>{
+   if(i===0&&k===1&&statMap[j]){
+    let ids=statMap[j].split(' '),p=v.replace(/^各 /,'').split('／'),labels=r[0].split('、');
+    if(j===10||j===24)labels=labels.flatMap(x=>(j===10?['傷害','爆擊率','爆擊傷害']:['機率','傷害','持續時間','抗性']).map(y=>x.replace('加成','')+y));
+    const units=ids.map((key,n)=>{
+      let raw=p[n]||p[0],suffix=raw.replace(/^[\d.]+/,'');
+      numeric(add,'stat.'+key,(labels[n]||key)+suffix,parseFloat(raw),['Projectiles','Pierce','Bounce','Reflection'].includes(key)?'int':['MaxLife','AttackSpeed','CastSpeed','MoveSpeed','ProjectileSpeed'].includes(key)?'positive':'num');return suffix
+    });
+    finish.push(()=>{let vals=ids.map((key,n)=>nums['stat.'+key]+units[n]);r[k]=vals.length>1&&new Set(vals).size===1?'各 '+vals[0]:vals.join('／')});
+    return
+   }
+   let map=rules[i+'.'+j+'.'+k];
+   if(map){
+    const re=/\d[\d,]*(?:\.\d+)?/g,found=[...v.matchAll(re)];
+    let pattern=v.replace(re,(orig,pos)=>{let name=map[found.findIndex(m=>m.index===pos)];return name?'{'+name+'}':orig});
+    for(let name of new Set(map.filter(Boolean))){
+     let m=found[map.indexOf(name)],val=m[0].replaceAll(',','');
+     numeric(add,'rule.'+name,name+' · '+v.slice(m.index,m.index+12),val,/^(GuardCost|GuardUnlock|GuardRegen|FreeChance)$/.test(name)?'percent':/^(Defense|BottleDuration|Monster)/.test(name)?'positive':/^([XYZ]|Bottle|Capacity|Charge)/.test(name)?'int':'num')
+    }
+    let holder={pattern};add(k,'顯示文字（保留大括號內的參數）',holder,'pattern','template');
+    finish.push(()=>r[k]=holder.pattern.replace(/\{(\w+)\}/g,(_,n)=>nums['rule.'+n]??_));return
+   }
+   if(i===2&&j===0&&k===1){let x={v:v.replace('0.05','{SkillGrowthRate}')};add(k,'公式說明',x,'v','template');finish.push(()=>r[k]=x.v.replace('{SkillGrowthRate}',nums['rule.SkillGrowth']/100));return}
+   add(k,t.columns[k],r,k,i===6&&k===3?'int':i===6&&k===4?'positive':typeof v==='number'?'int':v===''?'optional':'text')
+  })
+ })
+});
+const defaults=Object.fromEntries(defs.map(f=>[f.key,f.val]));
+function checkField(f,v){
+ if(typeof v!=='string'||v.length>8000||/[\0\r]/.test(v))return false;
+ if(/^rule\.[XYZ]/.test(f.key)&&+v<1)return false;
+ if(f.type==='optional'||(f.type.startsWith('?')&&v===''))return true;
+ if(!v.trim())return false;
+ if(f.type==='effect')return !v.includes('|')&&!/@[0-9.]{10}/.test(v);
+ if(f.type==='template')return String(v.match(/\{\w+\}/g))===String(f.val.match(/\{\w+\}/g));
+ if(f.type==='text')return true;
+ let type=f.type.replace('?','');
+ return /^(0|[1-9]\d*)(\.\d{1,6})?$/.test(v)&&+v<=1000000&&(type!=='percent'||(+v>0&&+v<=100))&&(type!=='int'||Number.isInteger(+v))&&(type!=='positive'||+v>0)
+}
+function validate(data){
+ let bad=defs.find(f=>!checkField(f,data[f.key]));
+ if(bad)throw Error(bad.group.name+' ／ '+bad.label+' 格式錯誤，請檢查數字、必填文字或參數。')
+}
+function apply(data){
+ validate(data);defs.forEach(f=>f.set(data[f.key]));finish.forEach(fn=>fn())
+}
+function serialize(d){
+ validate(d);return JSON.stringify({schema:1,entries:defs.map(({key})=>({key,value:d[key]}))},null,1)+'\n'
+}
+function parse(txt){
+ let x=JSON.parse(txt);
+ if(x.schema!==1||x.entries?.length!==defs.length)throw Error('資料格式已變動，請重新載入網站。');
+ let d=Object.fromEntries(x.entries.map(e=>[e.key,e.value]));validate(d);return d
+}
+const rule=k=>nums['rule.'+k],stat=k=>nums['stat.'+k];
+
+(()=>{
+const host='https://mrwumung.github.io/Project-Soul-Guide/',owner=49858259,api='https://api.github.com',root='/repos/MrWuMung/Project-Soul';
+const targets=[{repo:root,path:'Assets/_Game/Resources/SoulSettings.json',branch:'data/soul-live',id:1513750971},{repo:root+'-Guide',path:'settings.json',branch:'main',id:1520851931}];
+const box=$('studio'),form=$('formArea'),storage='soul.guide.draft.1',area=$('area'),section=$('section'),search=$('search');
+let token='',base,mirror,draft,view=defaults,current=items[0],busy=false,preview=false,ready=false;
+const note=t=>$('notice').textContent=t;
+const changes=()=>defs.filter(f=>base.data[f.key]!==draft[f.key]);
+const different=(a,b)=>defs.some(f=>a[f.key]!==b[f.key]);
+const url=(t,ref=t.branch)=>t.repo+'/contents/'+t.path+'?ref='+encodeURIComponent(ref);
+async function request(path,body){
+ let r;
+ try{r=await fetch(api+path,{method:body?'PUT':'GET',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(30000)})}
+ catch{throw Error('連線中斷，請重新登入核對版本後再試。')}
+ if(!r.ok)throw Error(({401:'權杖無效或已過期。',403:'權限不足或超過 API 限額，請確認兩個儲存庫的 Contents 讀寫權限。',404:'找不到資料，請確認兩個儲存庫都已授權。',409:'GitHub 已有新版，請重新登入比對。',422:'GitHub 拒絕更新，請核對分支和版本。'})[r.status]||'GitHub 連線失敗 '+r.status);
+ return r.json()
+}
+async function get(t,ref){
+ let file=await request(url(t,ref));
+ if(file.encoding!=='base64'||!file.sha)throw Error('無法辨識資料檔。');
+ let txt=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0)));
+ return {sha:file.sha,data:parse(txt)}
+}
+async function put(t,old,data){
+ let bytes=new TextEncoder().encode(serialize(data)),s='';
+ if(bytes.length>950000)throw Error('資料超過 950 KB，請先精簡文字。');
+ for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ let res=await request(t.repo+'/contents/'+t.path,{branch:t.branch,sha:old.sha,content:btoa(s),message:'更新 Project Soul 設定集 · '+defs.filter(f=>old.data[f.key]!==data[f.key]).length+' 項變更'});
+ return {sha:res.content.sha,data:{...data}}
+}
+async function auth(){
+ if(location.origin+location.pathname!==host&&location.origin+location.pathname!==host+'index.html')throw Error('僅能在正式設定集網址登入。');
+ if(window.top!==window.self)throw Error('請在獨立分頁開啟設定集。');
+ token=$('pat').value.trim();$('pat').value='';
+ try{
+  if(!/^github_pat_[\w]+$/.test(token))throw Error('請使用 GitHub 細粒度權杖。');
+  let user=await request('/user');
+  if(user.id!==owner||user.login!=='MrWuMung')throw Error('僅限設定集擁有者 MrWuMung。');
+  for(let [i,t] of targets.entries()){
+   const repo=await request(t.repo);
+   if(repo.id!==t.id||repo.owner.id!==owner||repo.private!==(i===0))throw Error('儲存庫或公開狀態已變更，已停止。')
+  }
+  [base,mirror]=await Promise.all(targets.map(t=>get(t)));
+  draft={...base.data};view=mirror.data;ready=true;
+  $('login').hidden=true;$('desk').hidden=$('logout').hidden=false;$('who').textContent='MrWuMung';
+  init();note(different(base.data,mirror.data)?'私人與公開版本不同，請檢查變更清單後同步。':'已讀取最新版本。上傳後所有內容會公開，文字說明不會自動改寫遊戲邏輯。')
+ }catch(e){token='';throw e}
+}
+function state(){
+ let n=changes().length;
+ $('review').textContent='變更清單 · '+n;
+ $('push').textContent=different(base.data,mirror.data)&&!n?'重新同步公開版':'上傳到 GitHub'
+}
+function init(){
+ area.innerHTML=['故事','技能','全數值','職業介紹'].map(x=>'<option>'+x+'</option>').join('');
+ search.value='';resetSections();state()
+}
+function resetSections(){
+ section.innerHTML=['全部',...new Set(items.filter(g=>g.area===area.value).map(g=>g.section))].map(x=>'<option>'+esc(x)+'</option>').join('');
+ list()
+}
+function list(){
+ let q=search.value.trim().toLowerCase();
+ const matches=items.filter(g=>g.area===area.value&&(section.value==='全部'||section.value===g.section)&&(!q||[g.name,g.section,...g.fields.flatMap(f=>[f.label,draft[f.key],f.key])].join(' ').toLowerCase().includes(q)));
+ $('matches').innerHTML=matches.map((g,i)=>'<button data-item="'+i+'">'+esc(g.name)+'</button>').join('')||'找不到項目';
+ $('matches').scrollTop=0;
+ $('matches').onclick=e=>{if(e.target.dataset.item!=null)edit(matches[+e.target.dataset.item])};
+ if(matches.length)edit(matches[0]);else form.replaceChildren()
+}
+function edit(g){
+ current=g;
+ for(let el of $('matches').children)el.setAttribute('aria-pressed',el.textContent===g.name);
+ form.innerHTML='<small>'+esc(g.area+'　／　'+g.section)+'</small><h2>'+esc(g.name)+'</h2>'+g.fields.map((f,i)=>{
+ let val=draft[f.key],attr='data-k="'+i+'" aria-invalid="'+!checkField(f,val)+'" maxlength="8000"';
+ return '<label>'+esc(f.label)+(['num','positive','int','percent'].includes(f.type)?' · '+({num:'非負數',positive:'大於零',int:'整數',percent:'0～100%（不含 0）'})[f.type]:'')+(f.type==='optional'?'（選填）':'')+(val.length>34||val.includes('\n')||f.type==='template'?'<textarea rows="3" '+attr+'>'+esc(val)+'</textarea>':'<input '+attr+' value="'+esc(val)+'">')+'</label>'
+ }).join('')+'<button id="undo">還原此項目</button>';
+ form.scrollTop=0;
+ $('undo').onclick=()=>{for(let f of g.fields)draft[f.key]=base.data[f.key];edit(g);state();note('已還原此項目。')};
+ form.oninput=e=>{let f=g.fields[+e.target.dataset.k];draft[f.key]=e.target.value;e.target.setAttribute('aria-invalid',!checkField(f,e.target.value));state();note('編輯中，尚未上傳。')}
+}
+function review(){
+ const rows=defs.filter(f=>draft[f.key]!==base.data[f.key]||draft[f.key]!==mirror.data[f.key]);
+ form.innerHTML='<h2>發布前比對</h2><p>上傳會更新私人資料檔與公開設定集。請同步確認說明文字、公式和數字。</p>'+rows.map(f=>'<div class="change"><b>'+esc(f.group.name+' · '+f.label)+'</b><br>私人版　<del>'+esc(base.data[f.key])+'</del>'+(base.data[f.key]===mirror.data[f.key]?'':'<br>公開版　<del>'+esc(mirror.data[f.key])+'</del>')+'<br>草稿　<ins>'+esc(draft[f.key])+'</ins></div>').join('');
+ form.scrollTop=0;note(rows.length?'共 '+rows.length+' 個欄位有差異。':'兩邊都已是最新版本。')
+}
+function save(){localStorage.setItem(storage,JSON.stringify({sha:base.sha,changes:changes().map(f=>[f.key,base.data[f.key],draft[f.key]])}));note('草稿已存在此瀏覽器。')}
+function recover(){
+ const raw=localStorage.getItem(storage);if(!raw)return note('這台裝置尚無草稿。');
+ let x=JSON.parse(raw),next={...base.data};
+ for(let [key,old,v] of x.changes){
+  if(!Object.hasOwn(defaults,key)||typeof v!=='string')throw Error('草稿格式錯誤。');
+  if(base.data[key]!==old&&base.data[key]!==v)throw Error('新版與草稿都改了 '+key+'，已停止套用。');
+  next[key]=v
+ }
+ if(confirm('用儲存的草稿取代目前編輯內容？')){draft=next;state();review()}
+}
+async function versions(){
+ const t=targets[0],versions=await request(t.repo+'/commits?path='+encodeURIComponent(t.path)+'&sha='+encodeURIComponent(t.branch)+'&per_page=30');
+ form.innerHTML='<h2>版本紀錄</h2><p>選取最近 30 筆中的版本作為草稿。上傳時會建立新版本，保留原紀錄。</p>'+versions.map((v,i)=>'<div class="change"><button data-old="'+i+'">載入 '+esc(v.sha.slice(0,7))+'</button>　'+esc(new Date(v.commit.author.date).toLocaleString('zh-TW'))+'<p>'+esc(v.commit.message)+'</p></div>').join('');
+ form.scrollTop=0;
+ for(let b of form.querySelectorAll('[data-old]'))b.onclick=()=>run(async()=>{if(!confirm('以這個版本取代目前草稿？'))return;draft=(await get(t,versions[+b.dataset.old].sha)).data;state();review()});
+ note('版本紀錄來自私人遊戲庫。')
+}
+async function publish(){
+ validate(draft);review();
+ if(!changes().length&&!different(draft,mirror.data))return;
+ if(!confirm('確定上傳至 GitHub 並公開設定集變更？\n'+changes().slice(0,6).map(f=>f.group.name+' · '+f.label).join('\n')))return;
+ note('正在核對 GitHub 版本…');
+ const [a,b]=await Promise.all(targets.map(t=>get(t)));
+ if(a.sha!==base.sha||b.sha!==mirror.sha)throw Error('雲端已有變更，未寫入。請儲存草稿並重新登入比對。');
+ let changed=changes().length;
+ if(changed)base=await put(targets[0],base,draft);
+ try{
+  if(different(draft,mirror.data)){
+   if((await get(targets[0])).sha!==base.sha)throw Error('私人資料又有更新，請重新登入。');
+   mirror=await put(targets[1],mirror,draft)
+  }
+ }catch(e){state();review();throw Error('私人版已儲存，公開版尚未確認。'+e.message+' 可重試同步。')}
+ state();review();view=mirror.data;apply(view);render();note('GitHub 已儲存，公開網站正在部署。')
+}
+async function run(fn){
+ if(busy)return;
+ busy=true;$('desk').inert=true;for(let id of ['back','logout','signin'])$(id).disabled=true;
+ try{await fn()}catch(e){note(e.message)}finally{busy=false;$('desk').inert=false;for(let id of ['back','logout','signin'])$(id).disabled=false}
+}
+function close(){if(busy)return;$('pat').value='';box.close();if(location.hash==='#admin')history.replaceState(null,'','#story');if(ready){preview=true;$('returnEdit').hidden=false;$('returnEdit').textContent='管理中　·　返回編輯';apply(view);render()}}
+function open(){
+ if(!ready&&location.origin+location.pathname!==host&&location.origin+location.pathname!==host+'index.html'){location.assign(host+'#admin');return}
+ if(pop.open)pop.close();
+ if(preview){preview=false;$('returnEdit').hidden=true;apply(view);render()}
+ if(!box.open)box.showModal()
+}
+function logout(){
+ if(busy||changes().length&&!confirm('登出並放棄尚未儲存的修改？'))return;
+ token='';base=mirror=draft=null;ready=false;
+ form.replaceChildren();$('matches').replaceChildren();$('desk').hidden=$('logout').hidden=true;$('login').hidden=false;$('who').textContent='';note('已登出。');apply(view);render();close()
+}
+area.onchange=()=>{search.value='';resetSections()};section.onchange=list;search.oninput=list;
+$('manage').onclick=$('returnEdit').onclick=open;$('back').onclick=close;box.oncancel=e=>{e.preventDefault();close()};
+$('signin').onclick=()=>run(auth);$('logout').onclick=logout;$('draft').onclick=()=>run(save);$('recover').onclick=()=>run(recover);
+$('historyBtn').onclick=()=>run(versions);$('review').onclick=review;$('push').onclick=()=>run(publish);
+$('preview').onclick=()=>run(()=>{
+ apply(draft);preview=true;$('returnEdit').hidden=false;$('returnEdit').textContent='草稿預覽　·　返回編輯';
+ box.close();let path={'技能':'skills','職業介紹':'classes','故事':'story','全數值':'values'}[current.area];
+ if(path==='classes')classIndex=book.classes.findIndex(c=>c.id===current.id);
+ if(path==='story')part=+current.id.split('.')[1]||0;
+ if(path==='skills'){filter='全部';query=''}
+ if(path==='values'){let t=sections[current.id.startsWith('weapon')?6:+current.id.split('.')[1]];topic=t.group;key=''}
+ history.replaceState(null,'','#'+path);render();
+ if(path==='skills')detail(book.skills.find(s=>'skill.'+s.id===current.id));
+ if(path==='story'&&current.id!=='cover')turn(part,true)
+});
+window.onhashchange=()=>location.hash==='#admin'?open():render();
+window.addEventListener('pagehide',()=>{token='';$('pat').value=''});
+window.addEventListener('pageshow',e=>{if(e.persisted&&ready)location.reload()});
+window.addEventListener('beforeunload',e=>{if(busy||ready&&changes().length){e.preventDefault();e.returnValue=''}});
+(async()=>{
+ apply(defaults);render();
+ if(location.hash==='#admin')open();
+ try{
+ const res=await fetch('./settings.json',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)});
+ if(!res.ok)throw Error();
+ const latest=parse(await res.text());
+ if(!ready){view=latest;if(different(defaults,latest)){apply(view);render()}}
+ }catch{if(!ready)$('manage').insertAdjacentText('beforebegin','連線失敗，顯示內建版本　')}
+})();
+})();
 
 </script>
 </body></html>
