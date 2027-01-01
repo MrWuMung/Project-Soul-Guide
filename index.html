@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lNQPlyep0MN14j+aiEUVyNGFYYrR8d5ZSUzt1858CSc='; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4lAT7DMerUDm45rFlJ2AhD1VT8SlOzz6w/xrf08uKS0='; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1a24">
@@ -119,6 +119,74 @@ body:has(#studio[open]){overflow:hidden}
 #studio del{color:#edaa99}#studio ins{color:#9ee7ca;text-decoration:none}
 #studio p{margin:9px 0;color:#aec3ca}
 @media(max-width:740px){#studio .shell{padding:0 12px}#studio .library{display:block;height:auto}#studio #matches{max-height:130px;margin-bottom:12px}#studio #formArea{max-height:42dvh}#studio button{font-size:13px;padding:7px}#studio .actions{gap:4px}#studio #push{margin-left:0}#studio .studioTop strong{font-size:16px}#studio #who{display:none}#studio #notice{position:sticky;bottom:0;background:#0d202b}}
+
+.skillTop,.skillFilters,.skillTags{display:flex;align-items:center;gap:12px}
+.skillTop,.skillFilters{justify-content:space-between}
+.skillTop{padding:30px 0 15px}
+.skillTop h1{font-size:clamp(30px,3.2vw,42px);margin-top:3px}
+.skillFilters{border-bottom:1px solid var(--line);margin-bottom:22px;padding:4px 0 17px}
+.skillFilters .chips{border:0;padding:0;gap:7px}
+.skillFilters .chips button{padding:5px 15px}
+.skillFilters #count{white-space:nowrap;font-variant-numeric:tabular-nums}
+.skillLayout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(365px,1fr);align-items:start;gap:clamp(16px,2vw,30px)}
+.skillLayout #list{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+.skillLayout #list button{padding:13px;gap:13px;overflow-wrap:anywhere;min-height:98px;position:relative}
+.skillLayout #list button[aria-pressed=true]{background:linear-gradient(110deg,#433f32,#20303b);border-color:#e6c283;box-shadow:inset 3px 0 #f3cf8f,0 3px 18px #0003}
+.skillLayout #list button[aria-pressed=true] strong{color:#ffdfa6}
+.skillLayout #list .ico{width:clamp(56px,5.4vw,72px)}
+.skillLayout #list button:focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+.skillLayout .empty{grid-column:1/-1;padding:26px 0;text-align:center}
+.skillLayout #list .empty button{display:inline;border:0;background:transparent;padding:4px;min-height:0}
+#skillPanel{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow:auto;scrollbar-color:#61747a transparent;padding:clamp(18px,1.75vw,26px);background:radial-gradient(ellipse at top right,#26425088,transparent 55%),linear-gradient(125deg,#152e3b,#0e202d 70%);border:1px solid #877654;border-radius:7px;box-shadow:0 12px 34px #020a113b,inset 0 2px 0 #dfbd7e55;overflow-wrap:anywhere}
+#skillIntro .sHead{gap:17px}
+#skillIntro .ico{width:80px;box-shadow:0 0 0 1px #d9bc85,0 5px 12px #0005}
+#skillIntro .sHead h2{margin:1px 0;font-size:27px}
+#skillIntro .sHead small{letter-spacing:.11em;color:var(--gold)}
+#skillIntro .sHead div span{display:block;font:italic 15px/1.45 Georgia,serif;color:var(--dim)}
+.skillTags{gap:6px;flex-wrap:wrap;margin:16px 0 12px}
+.skillTags span{font-size:13px;line-height:1.6;color:#aee0ea;padding:2px 9px;border-radius:3px;background:#1d455b;border:1px solid #39647b}
+.skillWeapon{font-size:14px;color:var(--dim)}
+.skillWeapon b{color:var(--paper);font-weight:500}
+.skillDesc{margin:8px 0 16px;color:#dce7ea;line-height:1.75}
+.skillDesc b{color:var(--mint);font:600 14px Georgia,serif}
+#skillLevel{flex-wrap:nowrap;background:#07182299;border:1px solid #2e4654;border-radius:4px;padding:9px 13px;font-size:14px}
+#skillLevel input{flex:1;min-width:60px;width:auto;margin:0;cursor:pointer}
+#skillLevel output{text-align:right;width:44px}
+.skillStats{table-layout:fixed;line-height:1.6;font-variant-numeric:tabular-nums}
+.skillStats caption{font-weight:600;letter-spacing:.08em;text-align:left;padding:14px 0 8px;border-bottom:1px solid #b3986577;color:var(--gold)}
+.skillStats th,.skillStats td,.skillStats td:nth-child(2):last-child{position:static;white-space:normal;padding:8px 0;min-width:0;border-bottom:1px solid #314754;background:none}
+.skillStats th{width:41%;font-weight:400;padding-right:10px;color:#afc5cf}
+.skillStats td{color:var(--paper);text-align:right}
+.skillStats tr:nth-child(-n+2) td{color:#95e4d5}
+#skillSheet .note{font-size:14px;margin:12px 0 0}
+@media(min-width:741px) and (max-width:1070px){
+ .skillLayout{grid-template-columns:minmax(0,1fr) minmax(338px,1fr)}
+ .skillLayout #list{grid-template-columns:1fr}
+ .skillFilters .chips button{padding:4px 10px;font-size:14px}
+ .skillLayout #list button{min-height:85px;padding:10px 14px}
+}
+@media(max-width:740px){
+ .skillTop{align-items:stretch;flex-direction:column;gap:9px;padding:18px 0 10px}
+ .skillTop>div{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center}
+ .skillTop h1{font-size:28px}
+ .skillFilters{display:block;margin-bottom:10px;padding-bottom:4px}
+ .skillFilters .chips{gap:5px}
+ .skillFilters .chips button{padding:4px 10px;font-size:14px}
+ .skillFilters #count{display:block;margin-top:5px;font-size:13px}
+ .skillLayout{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ .skillLayout #list{max-height:clamp(148px,29dvh,245px);overflow:auto;scrollbar-color:#61747a transparent;gap:7px;padding:2px}
+ .skillLayout #list button{display:flex;min-height:65px;padding:7px;gap:8px;line-height:1.4;text-align:left}
+ .skillLayout #list .ico{margin:0;width:40px}
+ .skillLayout #list strong{font-size:14px;letter-spacing:0}
+ .skillLayout #list em{display:none}
+ .skillLayout #list .cost{font-size:11px;letter-spacing:0}
+ #skillPanel{position:static;max-height:none;overflow:visible;padding:16px}
+ #skillIntro .ico{width:65px}
+ #skillIntro .sHead h2{font-size:23px}
+ .skillDesc{font-size:15px}
+}
+@media(max-width:380px){.skillLayout #list .ico{width:35px}.skillLayout #list .cost{display:none}.skillLayout #list button{min-height:54px}}
+
 </style>
 
 </head>
@@ -6869,10 +6937,27 @@ function skillArt(s){
 }
 function chips(options,value){return options.map(x=>`<button data-select="${x}" aria-pressed="${value===x}">${x}</button>`).join('')}
 function searchField(hint){return `<label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="find" aria-label="${hint}" placeholder="${hint}"></label>`}
+let chosenSkill=0;
 function skillView(){
- page.innerHTML=`<div class="wrap">${headline('SKILLS','技能圖鑑','49 招主動、4 招被動。點選圖示查看各級效果，試算不含裝備、天賦與魂石。')}
- <div class="tools">${searchField('搜尋技能、武器、標籤')}<label class="level">技能等級 <input id="level" type="range" min="1" max="20" value="${level}"><output id="lv"></output></label></div><div class="chips" id="filters"></div><p id="count" role="status"></p><div id="list" class="skills"></div><p class="note">等級 2～20 為試算。盾牌技能只列傷害部分的魔耗，瞬間移動與瞬身僅列動作時序。共通格擋另見 <a href="#values/格擋">格擋數值</a>。</p></div>`;
- $('find').value=query;$('find').oninput=e=>{query=e.target.value;listSkills()};$('level').oninput=e=>{level=+e.target.value;listSkills()};listSkills()
+ page.innerHTML=`<div class="wrap">
+ <div class="skillTop"><div><small>SKILLS　✦</small><h1>技能圖鑑</h1></div>${searchField('搜尋技能、武器、標籤')}</div>
+ <div class="skillFilters"><div class="chips" id="filters"></div><span id="count" role="status"></span></div>
+ <div class="skillLayout">
+ <div id="list" class="skills" aria-label="技能清單"></div>
+ <section id="skillPanel" aria-label="技能詳細資料">
+ <div id="skillIntro"></div>
+ <label class="level" id="skillLevel">技能等級<input id="level" type="range" min="1" max="20" value="${level}"><output id="lv" for="level"></output></label>
+ <div id="skillSheet"></div>
+ </section></div>
+ <p class="note">共 49 招主動技能、4 招被動技能。等級 2～20 為試算，不含裝備、天賦與魂石。盾牌技能只列傷害部分的魔耗。共通格擋另見 <a href="#values/格擋">格擋數值</a>。</p></div>`;
+ $('find').value=query;
+ $('find').oninput=e=>{query=e.target.value;listSkills()};
+ $('level').oninput=e=>{
+  level=+e.target.value;
+  for(let b of document.querySelectorAll('#list [data-skill]'))b.querySelector('.cost').textContent=resource(book.skills[+b.dataset.skill]);
+  detail(book.skills[chosenSkill],true)
+ };
+ listSkills()
 }
 function mana(s){
  if(s.mp===null)return '待定';
@@ -6883,15 +6968,39 @@ function mana(s){
 }
 const resource=s=>s.group==='被動'?'被動效果':s.details&&s.mp===null&&s.cd===null?'時序預覽':mana(s)+' MP'+(s.n===20?'／0.25 秒':'')+'　·　'+(s.cd??'待定')+' 秒';
 const empty='<div class="empty">沒有符合的項目。<button id="reset">清除篩選</button></div>';
+
 function listSkills(){
- $('lv').textContent='Lv. '+level;
  $('filters').innerHTML=chips(['全部','近戰','遠程','法術','盾牌','召喚','增益','被動','位移'],filter);
  let q=query.trim().toLowerCase(),found=book.skills.filter(s=>(filter==='全部'||s.group===filter)&&[s.name,s.en,s.desc,s.weapon,s.group,...s.tags,s.group==='被動'?'被動':'主動',s.weap==='Melee'?'單手劍 長劍 大劍 雙手劍 匕首 武士刀 長槍 大槌 鐮刀 小圓盾 大盾':'',s.weap==='Buff'?book.weapon.map(w=>w[0]).join(' '):''].join(' ').toLowerCase().includes(q));
- $('count').textContent=found.length+' ／ 53 招';
- $('list').innerHTML=found.map(s=>`<button data-skill="${s.n}">${skillArt(s)}<span><strong>${s.name}</strong><em>${s.weapon}</em><span>${resource(s)}</span></span></button>`).join('')||empty
+ 
+ $('count').textContent=found.length+' ／ '+book.skills.length+' 招';
+ $('list').innerHTML=found.map(s=>`<button type="button" data-skill="${s.n}" aria-controls="skillPanel" aria-pressed="false">${skillArt(s)}<span><strong>${s.name}</strong><em>${s.weapon}</em><span class="cost">${resource(s)}</span></span></button>`).join('')||empty;
+ $('list').scrollTop=0;
+ $('skillPanel').hidden=!found.length;
+ if(found.length){
+  const active=found.find(s=>s.n===chosenSkill)||found[0];
+  detail(active);
+  if(innerWidth<=740)revealCard()
+ }else{
+  $('skillIntro').innerHTML=$('skillSheet').innerHTML='';
+  $('skillLevel').hidden=true
+ }
+}
+function revealCard(){
+ const b=document.querySelector('#list [aria-pressed="true"]'),list=$('list');
+ if(!b)return;
+ const rect=b.getBoundingClientRect(),box=list.getBoundingClientRect();
+ if(rect.top<box.top||rect.bottom>box.bottom)list.scrollTop+=rect.top-box.top
+}
+function chooseSkill(s){
+ detail(s);revealCard();
+ const panel=$('skillPanel'),rect=panel.getBoundingClientRect();
+ if(innerWidth<=740){
+  if(rect.top>innerHeight*.34||rect.top<0)window.scrollBy(0,rect.top-Math.min(156,innerHeight*.25))
+ }
 }
 const fmt=x=>+x.toFixed(3);
-function detail(s){
+function detail(s,levelOnly=false){
  let n=s.n,g=1+rule("SkillGrowth")/100*(level-1),r=s.details?[...s.details]:[];
  if(s.spec){let v=s.spec.replace(/@(\d+(?:\.\d+)?)/g,(_,p)=>fmt(+p*g)+'%').split('|');for(let i=0;i<v.length;i+=2)r.push([v[i],v[i+1]])}
  if(n===20)r.push(['引導 2 秒總消耗',mana(s)*8+' MP']);
@@ -6900,8 +7009,23 @@ function detail(s){
  }
  if(s.group==='增益')r.push(['持續時間',s.duration+' 秒'],['效果取值',s.sampling]);
  if(s.group!=='被動')r.unshift(['冷卻',s.cd===null?'待定':s.cd+' 秒'],['魔耗',s.mp===null?'待定':mana(s)+' MP'+(n===20?'／0.25 秒':'')]);
- show(`<div class="sHead">${skillArt(s)}<div><small>${s.weapon} ／ ${s.group}</small><h2>${s.name}</h2></div></div><div class="tags">${s.tags.join('　·　')}</div><p>${s.details?'':'Lv. 1　'}${s.desc}</p>${!s.details&&s.group!=='被動'?'<label class="level">技能等級 <input id="dlevel" type="range" min="1" max="20" value="'+level+'"><output id="dlv">Lv. '+level+'</output></label>':''}<dl>${r.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')}</dl><p class="note">${s.note||''}${n>=24&&n<=26?' 魔耗只計傷害部分。':''}${s.group==='增益'?'增益幅度沿用基礎值，等級只試算魔耗。':''}${s.details?'位移距離、無敵時間與穿牆規則待定。':''}</p>`);
- if($('dlevel'))$('dlevel').oninput=e=>{level=+e.target.value;$('level').value=level;listSkills();let old=$('dlevel');detail(s);$('dlevel').replaceWith(old);old.focus({preventScroll:true})}
+ 
+ chosenSkill=n;
+ const adjustable=!s.details&&s.group!=='被動';
+ if(!levelOnly){
+  for(let b of document.querySelectorAll('#list [data-skill]'))b.setAttribute('aria-pressed',String(+b.dataset.skill===n));
+  $('skillPanel').scrollTop=0;
+  $('skillIntro').innerHTML=`<div class="sHead">${skillArt(s)}<div><small>${s.group==='被動'?'被動技能':s.group+'　／　主動技能'}</small><h2 aria-live="polite">${s.name}</h2><span>${s.en}</span></div></div>
+  <div class="skillTags">${s.tags.map(tag=>'<span>'+tag+'</span>').join('')}</div>
+  <div class="skillWeapon">適用武器　<b>${s.weapon}</b></div>
+  <p class="skillDesc">${adjustable?'<b>Lv. 1</b> ':''}${s.desc}</p>`;
+  $('skillLevel').hidden=!adjustable;
+  $('level').value=level
+ }
+ $('lv').textContent='Lv. '+level;
+ const heading=adjustable?'Lv. '+level+'　技能數值':s.details?'位移時序':'被動效果';
+ const notes=[s.note,n>=24&&n<=26?'魔耗只計傷害部分。':'',s.group==='增益'?'增益幅度沿用基礎值，等級只試算魔耗。':'',s.details?'位移距離、無敵時間與穿牆規則待定。':''].filter(Boolean);
+ $('skillSheet').innerHTML=`<table class="skillStats"><caption>${heading}</caption><tbody>${r.map(([a,b])=>'<tr><th scope="row">'+a+'</th><td>'+b+'</td></tr>').join('')}</tbody></table>${notes.length?'<p class="note">'+notes.join(' ')+'</p>':''}`
 }
 function show(html){$('detail').innerHTML=html;if(!pop.open)pop.showModal()}
 const topics=[...new Set(sections.map(x=>x.group))];
@@ -6942,7 +7066,7 @@ page.onclick=e=>{
  if('part'in d)turn(+d.part,true);
  if('c'in d){profile(+d.c);if(innerWidth<700)$('profile').scrollIntoView()}
  if('person'in d){let c=book.classes[classIndex],p=c.people[+d.person];show(`<figure><img src="${portrait(c,+d.person)}" alt="${p[0]}"><figcaption>${p[0]}　·　${p[1]}<p>${p[2]}</p></figcaption></figure>`)}
- if('skill'in d)detail(book.skills[+d.skill]);
+ if('skill'in d)chooseSkill(book.skills[+d.skill]);
  if('select'in d||el.id==='reset'){
  if(page.className==='skills'){filter=d.select||'全部';if(!d.select)$('find').value=query='';listSkills()}
  else{topic=d.select||'角色';key=$('find').value='';history.replaceState(null,'','#values/'+topic);tables()}
@@ -7227,7 +7351,7 @@ $('preview').onclick=()=>run(()=>{
  if(path==='skills'){filter='全部';query=''}
  if(path==='values'){let t=sections[current.id.startsWith('weapon')?6:+current.id.split('.')[1]];topic=t.group;key=''}
  history.replaceState(null,'','#'+path);render();
- if(path==='skills')detail(book.skills.find(s=>'skill.'+s.id===current.id));
+ if(path==='skills')chooseSkill(book.skills.find(s=>'skill.'+s.id===current.id));
  if(path==='story'&&current.id!=='cover')turn(part,true)
 });
 window.onhashchange=()=>location.hash==='#admin'?open():render();
